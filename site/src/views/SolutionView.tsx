@@ -6,6 +6,7 @@ import { JsonLd } from "../components/JsonLd";
 import { FaqSection, QuoteCta, SolutionLinks } from "../components/SalesBlocks";
 import { localePath, type Locale } from "../i18n/config";
 import { getDictionary } from "../i18n/dictionaries";
+import { getBlogBase } from "../lib/blog";
 import { SOLUTION_KEYS, pageGraph, type SolutionKey } from "../lib/schema";
 import { PAGES } from "../lib/seo";
 
@@ -23,12 +24,33 @@ const checklist: Record<Locale, Record<SolutionKey, string[]>> = {
   }
 };
 
-export function SolutionView({ locale, page }: { locale: Locale; page: SolutionKey }) {
+/** The blog guide that answers the informational questions for each offer (same slug in every blog language). */
+const guideSlug: Record<SolutionKey, string> = {
+  solarHomes: "solar-panels-home-cost-albania",
+  solarBusiness: "solar-panels-business-albania",
+  hotelWastewater: "hotel-wastewater-treatment-albania"
+};
+
+const guideLabel: Record<Locale, Record<SolutionKey, string>> = {
+  sq: {
+    solarHomes: "Udhëzues: sa kushton sistemi fotovoltaik për shtëpi dhe si llogaritet →",
+    solarBusiness: "Udhëzues: panele diellore për biznes dhe vetëprodhimi →",
+    hotelWastewater: "Udhëzues: trajtimi i ujërave të ndotura për hotele dhe çfarë kërkon ligji →"
+  },
+  en: {
+    solarHomes: "Guide: what a home solar system costs and how it is sized →",
+    solarBusiness: "Guide: solar panels for business and self-production →",
+    hotelWastewater: "Guide: hotel wastewater treatment and what the law requires →"
+  }
+};
+
+export async function SolutionView({ locale, page }: { locale: Locale; page: SolutionKey }) {
   const t = getDictionary(locale);
   const c = t.solutions[page];
   const sector = page === "hotelWastewater" ? "water" : "energy";
   const Icon = sector === "water" ? WaterIcon : EnergyIcon;
   const others = SOLUTION_KEYS.filter((key) => key !== page);
+  const blogBase = await getBlogBase(locale);
 
   return (
     <main className="detail-page solution-page">
@@ -80,6 +102,10 @@ export function SolutionView({ locale, page }: { locale: Locale; page: SolutionK
       </div>
 
       <FaqSection locale={locale} items={c.faq} id={`${page}-faq-heading`} />
+
+      <p className="tech-cta wrap">
+        <a href={`${blogBase}/blog/${guideSlug[page]}`}>{guideLabel[locale][page]}</a>
+      </p>
 
       <section className="sources wrap" aria-labelledby={`${page}-sources-heading`}>
         <h2 id={`${page}-sources-heading`}>{t.sales.sourcesHeading}</h2>
