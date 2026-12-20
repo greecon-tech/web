@@ -5,10 +5,11 @@ import { Contact, SiteFooter } from "../components/Contact";
 import { AgricultureIcon, EnergyIcon, GreeconMark, WaterIcon } from "../components/icons";
 import { JsonLd } from "../components/JsonLd";
 import { ProductCard } from "../components/ProductCard";
+import { FaqSection, QuoteCta, SolutionLinks } from "../components/SalesBlocks";
 import { localePath, type Locale } from "../i18n/config";
 import { getDictionary } from "../i18n/dictionaries";
 import { getBlogBase, getLatestPosts } from "../lib/blog";
-import { blogNode, pageGraph, platformNode } from "../lib/schema";
+import { blogNode, faqNode, pageGraph, platformNode } from "../lib/schema";
 import { PAGES, PLATFORM_URL, type PageKey } from "../lib/seo";
 
 export async function HomeView({ locale }: { locale: Locale }) {
@@ -19,7 +20,7 @@ export async function HomeView({ locale }: { locale: Locale }) {
 
   return (
     <main>
-      <JsonLd data={pageGraph("home", locale, [platformNode(locale), blogNode(latestPosts, locale, blogBase)])} />
+      <JsonLd data={pageGraph("home", locale, [platformNode(locale), blogNode(latestPosts, locale, blogBase), faqNode("home", locale, t.homeFaq)])} />
       <h1 className="site-mark">
         <Link href={href("home")} aria-label="Greecon">
           <GreeconMark size={56} />
@@ -43,6 +44,8 @@ export async function HomeView({ locale }: { locale: Locale }) {
           {t.home.cards.water.text}
         </ProductCard>
       </section>
+
+      <SolutionLinks locale={locale} id="home-solutions-heading" />
 
       <section className="platform wrap">
         <a
@@ -82,6 +85,10 @@ export async function HomeView({ locale }: { locale: Locale }) {
         <h2>{t.home.future.heading}</h2>
         <p>{t.home.future.text}</p>
       </section>
+
+      <FaqSection locale={locale} items={t.homeFaq} id="home-faq-heading" />
+
+      <QuoteCta locale={locale} subject={t.sales.quoteHeading + " — Greecon"} checklist={[]} id="home-quote-heading" />
 
       <BlogTeaser id="home-blog-heading" locale={locale} posts={latestPosts} showAll />
 

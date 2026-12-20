@@ -14,8 +14,11 @@ export const ids = {
 const area = { "@type": "Country", name: "Albania" };
 
 type ServiceKey = "energy" | "agriculture" | "water";
+export type SolutionKey = "solarHomes" | "solarBusiness" | "hotelWastewater";
+export const SOLUTION_KEYS: SolutionKey[] = ["solarHomes", "solarBusiness", "hotelWastewater"];
 const serviceKeys: ServiceKey[] = ["energy", "agriculture", "water"];
-const serviceId = (key: ServiceKey, locale: Locale) => `${pageUrl(key, locale)}#service`;
+const serviceId = (key: ServiceKey | SolutionKey, locale: Locale) => `${pageUrl(key, locale)}#service`;
+const isSolution = (key: PageKey): key is SolutionKey => (SOLUTION_KEYS as string[]).includes(key);
 
 function organization(locale: Locale) {
   const t = getDictionary(locale);
@@ -59,15 +62,26 @@ function organization(locale: Locale) {
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Greecon systems",
-      itemListElement: serviceKeys.map((key) => ({
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          "@id": serviceId(key, locale),
-          name: t.site.services[key].name,
-          url: pageUrl(key, locale)
-        }
-      }))
+      itemListElement: [
+        ...serviceKeys.map((key) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            "@id": serviceId(key, locale),
+            name: t.site.services[key].name,
+            url: pageUrl(key, locale)
+          }
+        })),
+        ...SOLUTION_KEYS.map((key) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            "@id": serviceId(key, locale),
+            name: t.solutions[key].serviceName,
+            url: pageUrl(key, locale)
+          }
+        }))
+      ]
     }
   };
 }
@@ -164,6 +178,63 @@ function serviceNode(key: ServiceKey, locale: Locale) {
   };
 }
 
+/** A sales page's offer as a Service, linked to the broader sector service it belongs to. */
+function solutionServiceNode(key: SolutionKey, locale: Locale) {
+  const t = getDictionary(locale);
+  const c = t.solutions[key];
+  const parent: ServiceKey = key === "hotelWastewater" ? "water" : "energy";
+  return {
+    "@type": "Service",
+    "@id": serviceId(key, locale),
+    name: c.serviceName,
+    serviceType: c.serviceType,
+    description: t.meta[key].description,
+    url: pageUrl(key, locale),
+    provider: { "@id": ids.org },
+    areaServed: area,
+    isRelatedTo: { "@id": serviceId(parent, locale) },
+    image: abs(OG_IMAGE.url),
+    potentialAction: {
+      "@type": "CommunicateAction",
+      name: t.sales.quoteHeading,
+      target: `mailto:${ORG.email}`
+    }
+  };
+}
+
+/** Questions and answers shown on a page, as FAQPage. Only for Q&As that are visible on that page. */
+export function faqNode(key: PageKey, locale: Locale, items: ReadonlyArray<{ q: string; a: string }>) {
+  return {
+    "@type": "FAQPage",
+    "@id": `${pageUrl(key, locale)}#faq`,
+    inLanguage: LOCALE_INFO[locale].htmlLang,
+    isPartOf: { "@id": `${pageUrl(key, locale)}#webpage` },
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a }
+    }))
+  };
+}
+
+/** How-to-buy steps on a sales page. */
+function stepsNode(key: SolutionKey, locale: Locale) {
+  const c = getDictionary(locale).solutions[key];
+  return {
+    "@type": "ItemList",
+    "@id": `${pageUrl(key, locale)}#steps`,
+    name: c.stepsHeading,
+    itemListOrder: "https://schema.org/ItemListOrderAscending",
+    numberOfItems: c.steps.length,
+    itemListElement: c.steps.map((step, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: step.title,
+      description: step.body
+    }))
+  };
+}
+
 /** The ordered steps shown on the Technology & Process page, as a list. */
 export function processList(locale: Locale) {
   const t = getDictionary(locale);
@@ -189,7 +260,7 @@ export function pageGraph(key: PageKey, locale: Locale, extra: object[] = []) {
   const page = PAGES[key];
   const meta = t.meta[key];
   const url = pageUrl(key, locale);
-  const isService = key === "energy" || key === "agriculture" || key === "water";
+  const isService = key === "energy" || key === "agriculture" || key === "water" || isSolution(key);
   const nodes: object[] = [
     {
       "@type": "WebPage",
@@ -223,6 +294,17 @@ export function pageGraph(key: PageKey, locale: Locale, extra: object[] = []) {
     });
   }
 
-  if (isService) nodes.push(serviceNode(key, locale));
+  if (isSolution(key)) {
+    const c = t.solutions[key];
+    const parent = key === "hotelWastewater" ? "water" : "energy";
+    // Home › sector › offer, so the page sits under its sector in search results.
+    const crumb = nodes[1] as { itemListElement: object[] };
+    crumb.itemListElement = [
+      { "@type": "ListItem", position: 1, name: t.meta.home.crumb, item: pageUrl("home", locale) },
+      { "@type": "ListItem", position: 2, name: t.meta[parent].crumb, item: pageUrl(parent, locale) },
+      { "@type": "ListItem", position: 3, name: meta.crumb, item: url }
+    ];
+    nodes.push(solutionServiceNode(key, locale), faqNode(key, locale, c.faq), stepsNode(key, locale));
+  } else if (isService) nodes.push(serviceNode(key, locale));
   return { "@context": "https://schema.org", "@graph": [...nodes, ...extra] };
 }

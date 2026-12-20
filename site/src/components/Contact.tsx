@@ -2,6 +2,7 @@ import Link from "next/link";
 import { LOCALES, LOCALE_INFO, localePath, type Locale } from "../i18n/config";
 import { getDictionary } from "../i18n/dictionaries";
 import { getBlogBase } from "../lib/blog";
+import { SOLUTION_KEYS } from "../lib/schema";
 import { ORG, PAGES, SOCIAL, type PageKey } from "../lib/seo";
 import { InstagramIcon, LinkedInIcon, XIcon } from "./icons";
 
@@ -38,7 +39,8 @@ export function Contact({ email, locale }: { email: string; locale: Locale }) {
 
 /** `page` is the page being rendered, so the language links can point to the same page in each language. */
 export async function SiteFooter({ locale, page }: { locale: Locale; page: PageKey }) {
-  const t = getDictionary(locale).footer;
+  const dict = getDictionary(locale);
+  const t = dict.footer;
   const blogBase = await getBlogBase(locale);
   const href = (key: PageKey) => localePath(locale, PAGES[key].path);
   return (
@@ -65,6 +67,16 @@ export async function SiteFooter({ locale, page }: { locale: Locale; page: PageK
             <li>
               <a href={blogBase}>{t.blog}</a>
             </li>
+          </ul>
+        </div>
+        <div>
+          <p className="site-footer__title">{dict.sales.solutionsHeading}</p>
+          <ul>
+            {SOLUTION_KEYS.map((key) => (
+              <li key={key}>
+                <Link href={href(key)}>{dict.solutions[key].cardTitle}</Link>
+              </li>
+            ))}
           </ul>
         </div>
         <div>

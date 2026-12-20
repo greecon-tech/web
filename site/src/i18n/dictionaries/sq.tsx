@@ -1,4 +1,5 @@
 import type { Dictionary } from "../types";
+import { salesSq } from "./sales-sq";
 
 /**
  * Albanian (shqip). Same shape as the English dictionary; TypeScript refuses to build if anything is missing.
@@ -8,10 +9,10 @@ import type { Dictionary } from "../types";
 export const sq: Dictionary = {
   meta: {
     home: {
-      title: "Greecon — Energji e rinovueshme, bujqësi dhe sisteme uji",
+      title: "Panele diellore, trajtim uji dhe bujqësi e zgjuar | Greecon",
       ogTitle: "Greecon — Duke ndërtuar inteligjencë të qëndrueshme për energjinë, ujin dhe bujqësinë",
       description:
-        "Greecon bashkon energjinë e rinovueshme, bujqësinë inteligjente dhe menaxhimin e ujit në një platformë IoT dhe SCADA. Me qendër në Shijak, Shqipëri.",
+        "Greecon instalon panele diellore për shtëpi dhe biznese, impiante trajtimi të ujërave të ndotura për hotele dhe sisteme bujqësie inteligjente në Shqipëri.",
       crumb: "Kryefaqja"
     },
     technology: {
@@ -21,21 +22,21 @@ export const sq: Dictionary = {
       crumb: "Teknologjia dhe procesi"
     },
     energy: {
-      title: "Energji diellore dhe sisteme agrovoltaike | Greecon",
+      title: "Panele diellore dhe sisteme fotovoltaike me bateri | Greecon",
       description:
-        "Greecon projekton dhe ofron sisteme diellore, hibride dhe agrovoltaike me ruajtje me bateri — të lidhura, të monitoruara dhe të optimizuara në kohë reale.",
+        "Sisteme fotovoltaike nga 5 kWp deri në mbi 5 MW për shtëpi, biznese dhe ferma: diellore, hibride dhe agrovoltaike, me bateri LiFePO4 dhe monitorim.",
       crumb: "Energjia"
     },
     agriculture: {
-      title: "Sisteme bujqësie inteligjente me sensorë IoT | Greecon",
+      title: "Bujqësi inteligjente dhe ujitje e automatizuar | Greecon",
       description:
-        "Sistemet e bujqësisë inteligjente të Greecon përdorin sensorë IoT për të monitoruar tokën, ujin dhe motin për një brez të ri fermash të lidhura e efikase.",
+        "Sensorë IoT për lagështinë e tokës, pH dhe klimën, ujitje dhe fertigacion i automatizuar dhe kontroll i serrave, të gjitha në Platformën Greecon.",
       crumb: "Bujqësia"
     },
     water: {
-      title: "Trajtimi i ujërave të ndotura dhe ripërdorimi i ujit | Greecon",
+      title: "Trajtimi i ujërave të ndotura dhe riciklimi i ujit | Greecon",
       description:
-        "Greecon projekton sisteme të automatizuara për trajtimin e ujërave të ndotura dhe ripërdorimin e ujit, për qytete e industri që riciklojnë ujin.",
+        "Impiante kompakte për trajtimin e ujërave të ndotura me filtrim dhe UV, ripërdorim i ujit dhe automatizim i pompave për hotele, biznese dhe bashki.",
       crumb: "Uji"
     },
     gaia: {
@@ -43,6 +44,24 @@ export const sq: Dictionary = {
       description:
         "GAIA Tech është inteligjenca pronësore brenda Platformës Greecon — sistemi qendror që e kthen infrastrukturën e lidhur në një ekosistem të koordinuar.",
       crumb: "GAIA Tech"
+    },
+    solarHomes: {
+      title: "Instalim panele diellore për shtëpi | Greecon",
+      description:
+        "Panele diellore për shtëpi, të lidhura me rrjetin ose me bateri LiFePO4, të përmasuara sipas faturave tuaja dhe të monitoruara nga telefoni. Kërkoni ofertë.",
+      crumb: "Panele diellore për shtëpi"
+    },
+    solarBusiness: {
+      title: "Impiant fotovoltaik për biznes dhe industri | Greecon",
+      description:
+        "Impiante fotovoltaike për biznese dhe industri, në çati ose në tokë, të përmasuara sipas konsumit orë pas ore, me bateri dhe monitorim. Kërkoni ofertë.",
+      crumb: "Fotovoltaik për biznes"
+    },
+    hotelWastewater: {
+      title: "Impiant trajtimi i ujërave të ndotura për hotele | Greecon",
+      description:
+        "Impiante kompakte për hotele: trajtim biologjik, filtrim dhe UV pa kimikate, të përmasuara për pikun e verës, me ripërdorim të ujit. Kërkoni ofertë.",
+      crumb: "Trajtimi i ujit për hotele"
     },
     terms: {
       title: "Kushtet e shërbimit — Greecon",
@@ -61,6 +80,11 @@ export const sq: Dictionary = {
     tagline: "Duke ndërtuar inteligjencë të qëndrueshme për energjinë, ujin dhe bujqësinë",
     keywords: [
       "Greecon",
+      "panele diellore",
+      "instalim panele diellore për shtëpi",
+      "impiant fotovoltaik për biznes",
+      "sistem fotovoltaik me bateri",
+      "impiant trajtimi i ujërave të ndotura për hotele",
       "energji e rinovueshme Shqipëri",
       "bujqësi inteligjente",
       "menaxhim i ujit",
@@ -171,6 +195,8 @@ export const sq: Dictionary = {
     greeconHome: "Kryefaqja e Greecon",
     mainSections: "Seksionet kryesore"
   },
+
+  ...salesSq,
 
   home: {
     hero: [

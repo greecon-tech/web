@@ -1,4 +1,5 @@
 import type { Dictionary } from "../types";
+import { salesEn } from "./sales-en";
 
 export const en: Dictionary = {
   meta: {
@@ -20,6 +21,15 @@ export const en: Dictionary = {
     gaia: { title: "GAIA Tech — The Intelligence Inside the Greecon Platform",
       description: "GAIA Tech is the proprietary intelligence inside the Greecon Platform — the core system that turns connected infrastructure into one coordinated ecosystem.",
       crumb: "GAIA Tech" },
+    solarHomes: { title: "Home Solar Panel Installation in Albania | Greecon",
+      description: "Home solar panels in Albania, grid-connected or with LiFePO4 batteries, sized from your bills and monitored from your phone. Request a quote.",
+      crumb: "Home solar" },
+    solarBusiness: { title: "Commercial & Industrial Solar PV in Albania | Greecon",
+      description: "Solar PV plants for businesses and industry in Albania, on roofs or the ground, sized to your hourly load, with batteries and monitoring. Request a quote.",
+      crumb: "Business solar" },
+    hotelWastewater: { title: "Wastewater Treatment Plants for Hotels | Greecon",
+      description: "Compact plants for hotels in Albania: biological treatment, filtration and chemical-free UV, sized for the summer peak, with water reuse. Request a quote.",
+      crumb: "Hotel wastewater" },
     terms: { title: "Terms of Service — Greecon",
       description: "The terms that govern use of the Greecon website and the information published on it.",
       crumb: "Terms of Service" },
@@ -32,6 +42,10 @@ export const en: Dictionary = {
     tagline: "Building Enduring Intelligence for Energy, Water, and Agriculture",
     keywords: [
       "Greecon",
+      "solar panels Albania",
+      "home solar installation Albania",
+      "commercial solar PV Albania",
+      "hotel wastewater treatment Albania",
       "renewable energy Albania",
       "smart agriculture",
       "water management",
@@ -134,6 +148,8 @@ export const en: Dictionary = {
     greeconHome: "Greecon home",
     mainSections: "Main sections"
   },
+
+  ...salesEn,
 
   home: {
     hero: [

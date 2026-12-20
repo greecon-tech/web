@@ -3,6 +3,7 @@ import { Contact, SiteFooter } from "../components/Contact";
 import { BlogCta, DetailIntro, DetailSection, Philosophy, ReturnMark } from "../components/DetailPage";
 import { AgricultureIcon, EnergyIcon, WaterIcon } from "../components/icons";
 import { JsonLd } from "../components/JsonLd";
+import { QuoteCta, SolutionLinks } from "../components/SalesBlocks";
 import type { Locale } from "../i18n/config";
 import { getDictionary } from "../i18n/dictionaries";
 import { getPostsByCategory } from "../lib/blog";
@@ -13,6 +14,12 @@ export type DetailPageKey = "energy" | "agriculture" | "water";
 const icons = { energy: EnergyIcon, agriculture: AgricultureIcon, water: WaterIcon };
 // The blog's own category for each sector page.
 const blogCategory = { energy: "Energy", agriculture: "Agriculture", water: "Water" };
+// The sales pages that belong to each sector.
+const solutionsFor = {
+  energy: ["solarHomes", "solarBusiness"],
+  agriculture: [],
+  water: ["hotelWastewater"]
+} as const;
 
 /** The Energy, Agriculture and Water pages share one layout; only the text and icon differ. */
 export async function DetailView({ locale, page }: { locale: Locale; page: DetailPageKey }) {
@@ -39,6 +46,12 @@ export async function DetailView({ locale, page }: { locale: Locale; page: Detai
           </DetailSection>
         ))}
       </div>
+
+      {solutionsFor[page].length ? (
+        <SolutionLinks locale={locale} only={[...solutionsFor[page]]} id={`${page}-solutions-heading`} />
+      ) : null}
+
+      <QuoteCta locale={locale} subject={`${t.sales.quoteHeading}: ${t.meta[page].crumb}`} checklist={[]} id={`${page}-quote-heading`} />
 
       <div className="wrap">
         <Philosophy title={content.philosophy.title} lines={content.philosophy.lines} />

@@ -397,7 +397,7 @@ h3 {
 
 .site-footer__grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 32px;
   padding-top: 40px;
   padding-bottom: 32px;
@@ -1416,5 +1416,219 @@ main:has(> .not-found) {
   .platform-shot:hover,
   .platform-shot:focus-visible {
     transform: none;
+  }
+}
+
+/* ---------- Sales: solution pages, quote band, FAQ, solution cards ---------- */
+
+.detail-eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--accent-text);
+}
+
+.detail-eyebrow a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.solution-page .detail-intro h1 {
+  margin-bottom: 22px;
+}
+
+.solution-highlights {
+  max-width: 620px;
+  margin: 22px auto 0;
+  padding: 0 0 0 22px;
+  text-align: left;
+  color: var(--deep-green-gray);
+}
+
+.solution-highlights li {
+  margin-bottom: 6px;
+}
+
+.quote-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.quote-cta__actions--center {
+  justify-content: center;
+  margin-top: 22px;
+}
+
+.solution-steps {
+  margin: 0;
+  padding-left: 22px;
+  color: var(--deep-green-gray);
+}
+
+.solution-steps li {
+  margin-bottom: 8px;
+}
+
+.quote-cta {
+  margin: 30px 0;
+  padding: 36px 0;
+  background: var(--surface);
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
+.quote-cta h2 {
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin: 0 0 10px;
+}
+
+.quote-cta p {
+  max-width: 680px;
+  margin: 0 0 18px;
+  color: var(--deep-green-gray);
+}
+
+.quote-cta__call {
+  font-style: normal;
+}
+
+.faq {
+  padding: 20px 0 30px;
+}
+
+.faq > h2 {
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin: 0 0 14px;
+}
+
+.faq__item {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+
+.faq__item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq__item summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: baseline;
+}
+
+.faq__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq__item summary::after {
+  content: "+";
+  font-size: 1.3rem;
+  color: var(--accent-text);
+}
+
+.faq__item[open] summary::after {
+  content: "−";
+}
+
+.faq__item h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.faq__item p {
+  margin: 10px 0 4px;
+  color: var(--deep-green-gray);
+  max-width: 760px;
+}
+
+.sources {
+  padding: 0 0 20px;
+  font-size: 0.92rem;
+}
+
+.sources h2 {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin: 0 0 8px;
+}
+
+.sources ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.sources a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.solutions {
+  padding: 30px 0;
+}
+
+.solutions__intro {
+  margin: 0 0 16px;
+  color: var(--deep-green-gray);
+}
+
+.solutions__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.solutions__card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--warm-background);
+  color: var(--near-black-green);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.solutions__card:hover,
+.solutions__card:focus-visible {
+  border-color: var(--accent-text);
+  box-shadow: var(--shadow-sm);
+}
+
+.solutions__card h3 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
+.solutions__card p {
+  margin: 0 0 12px;
+  color: var(--deep-green-gray);
+  flex: 1;
+}
+
+.solutions__card span {
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+@media (max-width: 900px) and (min-width: 621px) {
+  .site-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

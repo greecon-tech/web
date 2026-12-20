@@ -45,6 +45,9 @@ export type PageKey =
   | "agriculture"
   | "water"
   | "gaia"
+  | "solarHomes"
+  | "solarBusiness"
+  | "hotelWastewater"
   | "terms"
   | "privacy";
 
@@ -59,12 +62,15 @@ type PageConfig = {
 
 /** Language-neutral page facts. Titles, descriptions and all other text live in src/i18n/dictionaries. */
 export const PAGES: Record<PageKey, PageConfig> = {
-  home: { path: "/", lastModified: "2026-10-10", speakable: [".hero p"] },
+  home: { path: "/", lastModified: "2026-12-20", speakable: [".hero p"] },
   technology: { path: "/technology/", lastModified: "2026-10-09", speakable: [".tech-intro p"] },
-  energy: { path: "/energy/", lastModified: "2026-10-09", speakable: ["h1", ".detail-lede p"] },
+  energy: { path: "/energy/", lastModified: "2026-12-20", speakable: ["h1", ".detail-lede p"] },
   agriculture: { path: "/agriculture/", lastModified: "2026-10-09", speakable: ["h1", ".detail-lede p"] },
-  water: { path: "/water/", lastModified: "2026-10-09", speakable: ["h1", ".detail-lede p"] },
+  water: { path: "/water/", lastModified: "2026-12-20", speakable: ["h1", ".detail-lede p"] },
   gaia: { path: "/gaia/", lastModified: "2026-08-28", speakable: [".detail-lede p"] },
+  solarHomes: { path: "/solar-homes/", lastModified: "2026-12-20", speakable: ["h1", ".solution-answer"] },
+  solarBusiness: { path: "/solar-business/", lastModified: "2026-12-20", speakable: ["h1", ".solution-answer"] },
+  hotelWastewater: { path: "/hotel-wastewater/", lastModified: "2026-12-20", speakable: ["h1", ".solution-answer"] },
   terms: { path: "/terms/", lastModified: "2026-10-10" },
   privacy: { path: "/privacy/", lastModified: "2026-10-10" }
 };

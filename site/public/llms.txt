@@ -10,6 +10,14 @@ Greecon works with communities, farmers, municipalities, businesses, and investo
 - [Agriculture](https://greecon.earth/agriculture/): Smart agriculture systems that use IoT sensors to monitor soil, water, and weather conditions for connected, efficient farms.
 - [Water](https://greecon.earth/water/): Automated systems for wastewater treatment and water reuse for cities and industries.
 
+## Solutions (how to buy)
+
+- [Home solar panel installation](https://greecon.earth/solar-homes/): Grid-connected or hybrid PV with LiFePO4 batteries, sized from 12 months of bills; self-producer rules under Albanian Law 24/2023 (up to 500 kW); quote by email.
+- [Commercial and industrial solar PV](https://greecon.earth/solar-business/): Plants from 5 kWp to over 5 MW on roofs, carports or ground, sized to the hourly load profile, with batteries and monitoring.
+- [Wastewater treatment plants for hotels](https://greecon.earth/hotel-wastewater/): Compact biological treatment, filtration and chemical-free UV, sized for the summer peak, with water reuse; context: Law 9115/2003 and Normative Act no. 8/2023.
+
+To request a quote: info@greecon.earth or +355 69 444 3362. Greecon does not publish fixed prices or savings percentages; each quote is based on the customer's own bills and site.
+
 ## Platform and technology
 
 - [Technology & Process](https://greecon.earth/technology/): How Greecon deploys smart systems, connects them through IoT, analyzes live data in one SCADA platform, and automates and scales operations.
@@ -33,6 +41,9 @@ The whole website is also available in Albanian at https://greecon.earth/sq/ —
 - [Energjia](https://greecon.earth/sq/energy/): Sisteme diellore, hibride dhe agrovoltaike me ruajtje me bateri.
 - [Bujqësia](https://greecon.earth/sq/agriculture/): Bujqësi inteligjente me sensorë IoT për tokën, ujin dhe motin.
 - [Uji](https://greecon.earth/sq/water/): Trajtim i automatizuar i ujërave të ndotura dhe ripërdorim i ujit.
+- [Instalim panele diellore për shtëpi](https://greecon.earth/sq/solar-homes/): Sistem fotovoltaik me ose pa bateri LiFePO4, i përmasuar sipas faturave; vetëprodhues sipas Ligjit 24/2023.
+- [Impiant fotovoltaik për biznes](https://greecon.earth/sq/solar-business/): Nga 5 kWp deri në mbi 5 MW, sipas konsumit orë pas ore, me bateri dhe monitorim.
+- [Impiant trajtimi i ujërave të ndotura për hotele](https://greecon.earth/sq/hotel-wastewater/): Trajtim biologjik, filtrim dhe UV pa kimikate, i përmasuar për pikun e verës, me ripërdorim të ujit.
 - [Teknologjia dhe procesi](https://greecon.earth/sq/technology/): Si Greecon instalon, lidh, analizon dhe automatizon sistemet.
 - [GAIA Tech](https://greecon.earth/sq/gaia/): Inteligjenca pronësore brenda Platformës Greecon.
 - [Kushtet e shërbimit](https://greecon.earth/sq/terms/)
