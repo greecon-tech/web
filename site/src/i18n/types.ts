@@ -25,6 +25,33 @@ export type DetailPageContent = {
   philosophy: PhilosophyContent;
 };
 
+/** A sales landing page for one offer (home solar, business solar, hotel wastewater). */
+export type SolutionContent = {
+  /** Short label above the H1. */
+  eyebrow: string;
+  /** H1, containing the page's primary keyword. */
+  title: string;
+  /** Answer-first opening paragraph (40–60 words), what assistants should quote. */
+  answer: string;
+  /** Points shown as a list under the answer. */
+  highlights: string[];
+  sections: { title: string; body: ReactNode }[];
+  stepsHeading: string;
+  steps: { title: string; body: string }[];
+  /** Plain-text questions and answers: shown on the page and emitted as FAQPage structured data. */
+  faq: { q: string; a: string }[];
+  /** Name and type for the Service structured data. */
+  serviceName: string;
+  serviceType: string;
+  /** Subject line for the quote e-mail. */
+  quoteSubject: string;
+  /** Primary sources for the facts on the page. */
+  sources: { label: string; url: string }[];
+  /** Short name used on cards and in links from other pages. */
+  cardTitle: string;
+  cardText: string;
+};
+
 export type LegalContent = {
   title: string;
   updated: string;
@@ -113,6 +140,25 @@ export interface Dictionary {
     philosophy: PhilosophyContent;
     poweredBy: string;
   };
+
+  /** Calls to action and shared labels for the sales pages. */
+  sales: {
+    quoteHeading: string;
+    quoteText: string;
+    quoteButton: string;
+    callButton: string;
+    faqHeading: string;
+    solutionsHeading: string;
+    solutionsIntro: string;
+    /** Text before the list of documents a visitor can send with a quote request. */
+    quoteBodyIntro: string;
+    sourcesHeading: string;
+  };
+
+  solutions: Record<"solarHomes" | "solarBusiness" | "hotelWastewater", SolutionContent>;
+
+  /** Questions and answers on the home page (also FAQPage structured data). */
+  homeFaq: { q: string; a: string }[];
 
   energy: DetailPageContent;
   agriculture: DetailPageContent;
