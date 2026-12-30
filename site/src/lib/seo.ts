@@ -20,8 +20,8 @@ export const ORG = {
   legalName: "Greecon Sh.p.k.",
   taxId: "M61525505A",
   email: "info@greecon.earth",
-  telephone: "+355694443362",
-  telephoneDisplay: "+355 69 444 3362",
+  telephone: "+355696861933",
+  telephoneDisplay: "+355 69 6861 933",
   address: {
     streetAddress: "Durana Tech Park, Rruga Ahmet Zogu, Xhafzotaj",
     addressLocality: "Shijak",
